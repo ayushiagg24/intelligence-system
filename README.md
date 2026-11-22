@@ -196,4 +196,4 @@ For academic use only.
 
 ---
 
-*Made with ❤️ by Ayushi Agrawal & Kanishka Dabas*
+*Made with ❤️ by Ayushi Agrawal*
