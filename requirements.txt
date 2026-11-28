@@ -4,3 +4,12 @@ numpy
 scikit-learn
 joblib
 plotly
+fastapi
+uvicorn
+pydantic>=2
+groq
+joblib
+pandas
+numpy
+scikit-learn
+python-dotenv

@@ -1,0 +1,13 @@
+.env
+data/*.db
+__pycache__/
+
+.env
+.streamlit/secrets.toml
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+venv/
+*.db
+purchases.csv
