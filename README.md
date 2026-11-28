@@ -1,199 +1,162 @@
 # 📦 Vendor Invoice Intelligence System
 
-> Predicting Freight Cost and Flagging Suspicious Invoices using Machine Learning
+> Freight cost prediction, suspicious invoice flagging and LLM-powered invoice analysis in a single Streamlit app.
 
-**Authors:** Ayushi Agrawal & Kanishka Dabas  
-**Institution:** J.C. Bose University of Science and Technology, YMCA  
-**Semester:** 6th Semester — B.Tech Final Year Project
-
----
-
-## 📌 Project Overview
-
-This project builds an end-to-end Machine Learning pipeline to solve two key problems in vendor invoice management:
-
-1. **Freight Cost Prediction** — Predict the freight charge on a vendor invoice before it arrives, using invoice value as input.
-2. **Invoice Flagging** — Automatically detect suspicious or anomalous invoices using a Random Forest Classifier.
-
-Together, these two models help procurement teams:
-- Forecast true landed cost before invoice arrival
-- Reduce budget surprises caused by unexpected freight charges
-- Flag invoices that need manual review
-- Improve vendor negotiation with data-driven insights
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)
+![Groq](https://img.shields.io/badge/LLM-Groq-black)
 
 ---
 
-## 🗂️ Project Structure
+## 📌 Overview
 
-```
-notebooks/
-│
-├── freight_preprocessing/          # Freight cost prediction module
-│   ├── data_preprocessing.py       # Data loading and cleaning
-│   ├── modeling_evaluation.py      # Model training and evaluation
-│   ├── train.py                    # Training script
-│   └── models/
-│       └── predict_freight_model.pkl
-│
-├── invoice_flagging/               # Invoice flagging module
-│   ├── data_preprocessing.py       # Data loading, labeling, scaling
-│   ├── modeling_evaluation.py      # Classifier training and evaluation
-│   ├── train.py                    # Training script
-│   └── models/
-│       ├── predict_flag_invoice.pkl
-│       └── scaler.pkl
-│
-├── inference/                      # Inference scripts
-│   ├── predict_freight.py          # Freight cost prediction
-│   └── predict_invoice.py          # Invoice flag prediction
-│
-└── vendor_invoice.csv              # Main dataset
-```
+Manual invoice review is slow, and unusual charges are easy to miss. This project helps procurement and finance teams to:
+
+- **Forecast freight cost** from the invoice value
+- **Flag invoices** that need manual approval
+- **Understand why** an invoice was flagged, in plain language
+- **Extract data** from invoice PDFs
+- **Query invoice data** in natural language
 
 ---
 
-## 📊 Dataset
+## ✨ Features
 
-**File:** `vendor_invoice.csv`
-
-| Column | Description |
+| Feature | What it does |
 |---|---|
-| VendorNumber | Unique vendor ID |
-| VendorName | Name of vendor |
-| InvoiceDate | Date of invoice |
-| PONumber | Purchase order number |
-| PODate | Purchase order date |
-| PayDate | Payment date |
-| Quantity | Number of units ordered |
-| Dollars | Invoice value in USD |
-| Freight | Freight charge in USD |
-| Approval | Approval status |
+| 🚚 Freight Prediction | Estimates freight charge using a regression model |
+| 🚨 Invoice Flagging | Classifies an invoice as safe or needing manual approval |
+| 🧠 Explainable Flags | Combines PO lookup, a rule engine and the risk model; a Groq LLM explains the result |
+| 📄 Upload Invoice | Extracts invoice fields from a PDF |
+| 💬 Ask Your Data | Answers questions through Groq tool calling over a fixed set of safe analytics functions |
 
 ---
 
-## 🤖 Models
+## 🏗️ How It Works
 
-### 1. Freight Cost Prediction
+```mermaid
+flowchart LR
+    A[Invoice / PO number] --> B[PO lookup]
+    B --> C[Rule engine]
+    B --> D[Random Forest risk model]
+    C --> E[Groq LLM explanation]
+    D --> E
+    E --> F[Streamlit UI]
+
+    Q[Natural-language question] --> T[Groq tool calling]
+    T --> S[Safe analytics functions]
+    S --> F
+```
+
+---
+
+## 📊 Results
+
+Models were trained on about 1,109 records.
+
+### Freight Cost Prediction (input: `Dollars`, target: `Freight`)
+
 | Model | MAE | RMSE | R² |
 |---|---|---|---|
-| Linear Regression ✅ Best | 24.11 | 124.72 | 96.99% |
-| Decision Tree | 32.97 | 150.31 | 95.63% |
+| **Linear Regression** ✅ | **24.11** | **124.72** | **96.99%** |
 | Random Forest | 26.13 | 134.79 | 96.48% |
+| Decision Tree | 32.97 | 150.31 | 95.63% |
 
-**Best Model:** Linear Regression  
-**Input Feature:** `Dollars` (Invoice Value)  
-**Target:** `Freight` (Freight Cost)
+### Invoice Flagging (Random Forest Classifier)
 
----
-
-### 2. Invoice Flagging
-| Model | Accuracy | F1-Score |
+| Accuracy | Precision (flagged class) | F1-Score |
 |---|---|---|
-| Random Forest Classifier ✅ | 89% | 0.88 |
+| 89% | 96% | 0.88 |
 
-**Input Features:**
-- `invoice_quantity`
-- `invoice_dollars`
-- `Freight`
-- `total_item_quantity`
-- `total_item_dollars`
-
+**Input features:** `invoice_quantity`, `invoice_dollars`, `Freight`, `total_item_quantity`, `total_item_dollars`  
 **Target:** `flag_invoice` (0 = Normal, 1 = Flagged)
 
+### PDF Extraction
+
+| Test set (synthetic invoices) | Invoices | Layouts | Field accuracy |
+|---|---|---|---|
+| Clean layouts | 30 | 5 | 100% |
+| Hard layouts | 30 | 5 | 100% |
+
+> These results are on synthetic invoices. Accuracy on real-world or scanned invoices may be lower.
+
 ---
 
-## ⚙️ Installation
+## 🛠️ Tech Stack
+
+- **Language:** Python
+- **ML:** scikit-learn, pandas, NumPy, joblib
+- **LLM:** Groq API (explanations, tool calling)
+- **App:** Streamlit, Plotly
+
+---
+
+## ⚙️ Getting Started
 
 ### 1. Clone the repository
+
 ```bash
-git clone https://github.com/your-username/vendor-invoice-intelligence.git
-cd vendor-invoice-intelligence
+git clone https://github.com/ayushiagg24/intelligence-system.git
+cd intelligence-system
 ```
 
-### 2. Install dependencies
+### 2. Create a virtual environment
+
+```bash
+python -m venv venv
+
+# Windows
+venv\Scripts\activate
+
+# macOS / Linux
+source venv/bin/activate
+```
+
+### 3. Install dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Train the models
+### 4. Set your Groq API key
+
+Get a key from [console.groq.com](https://console.groq.com) and create a `.env` file in the project root:
+
+```
+GROQ_API_KEY=your_key_here
+```
+
+Optional: `GROQ_MODEL` (default `llama-3.3-70b-versatile`).
+
+### 5. Add the database
+
+The SQLite database is not included in this repository. Place it at `data/inventory.db`. It needs the `purchases` and `vendor_invoice` tables. PO lookup and Ask Your Data also accept a custom path through the `INVENTORY_DB` environment variable.
+
+### 6. Run the app
+
 ```bash
-# Freight model
-cd freight_preprocessing
-python train.py
-
-# Invoice flagging model
-cd ../invoice_flagging
-python train.py
+streamlit run app.py
 ```
-
----
-
-## 🚀 Usage
-
-### Freight Cost Prediction
-```python
-from inference.predict_freight import predict_freight_cost
-
-result = predict_freight_cost({"Dollars": [18500, 9000]})
-print(result)
-```
-
-### Invoice Flag Prediction
-```python
-from inference.predict_invoice import predict_invoice_flag
-
-result = predict_invoice_flag({
-    "invoice_quantity": [100],
-    "invoice_dollars": [18500],
-    "Freight": [98],
-    "total_item_quantity": [500],
-    "total_item_dollars": [95000]
-})
-print(result)
-```
-
----
-
-## 📦 Requirements
-
-```
-pandas
-scikit-learn
-joblib
-streamlit
-numpy
-```
-
-Install all:
-```bash
-pip install pandas scikit-learn joblib streamlit numpy
-```
-
----
-
-## 💡 Key Insights
-
-- Freight is a non-trivial component of landed cost — poor estimates distort margin and inventory planning
-- Linear Regression achieved **96.99% R²** on freight prediction — highly accurate for a single-feature model
-- Random Forest Classifier achieved **89% accuracy** on invoice flagging with **96% precision** on flagged invoices
-- Automating these predictions helps procurement teams act before invoice arrival — not after
 
 ---
 
 ## 🔮 Future Scope
 
-- Add more features to freight model (weight, vendor location, shipping mode)
-- Deploy as a REST API using Flask
-- Integrate with ERP systems for real-time prediction
-- Build a Streamlit dashboard for business users
+- Evaluate PDF extraction on real and scanned invoices
+- Add more freight features (weight, vendor location, shipping mode)
+- Expose the models through a REST API
+- Integrate with ERP systems
+
+---
+
+## 👥 Authors
+
+**Ayushi Agrawal** & **Kanishka Dabas**  
+B.Tech Information Technology, J.C. Bose University of Science and Technology, YMCA Faridabad
 
 ---
 
 ## 📜 License
 
-This project is submitted as part of the B.Tech curriculum at J.C. Bose University of Science and Technology, YMCA.  
-For academic use only.
-
----
-
-*Made with ❤️ by Ayushi Agrawal*
+Submitted as part of the B.Tech curriculum. For academic use only.

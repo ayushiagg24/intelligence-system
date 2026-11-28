@@ -1,13 +1,20 @@
 import joblib
 import pandas as pd
-MODEL_PATH = r"C:\Users\Asus\notebooks\freight_preprocessing\models\predict_freight_model.pkl"
+from pathlib import Path
+BASE_DIR = Path(__file__).resolve().parent.parent
 
-def load_model(model_path: str = MODEL_PATH):
-    """
-    Load trained freight cost prediction model.
-    """
-    with open(model_path, "rb") as f:
-        model = joblib.load(f)
+MODEL_PATH = (
+    BASE_DIR
+    / "freight_preprocessing"
+    / "models"
+    / "predict_freight_model.pkl"
+)
+
+def load_model(model_path=MODEL_PATH):
+    if not model_path.exists():
+        raise FileNotFoundError(f"Model file not found: {model_path}")
+
+    model = joblib.load(model_path)
     return model
 
 
