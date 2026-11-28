@@ -1,8 +1,13 @@
 import joblib
 import pandas as pd
 
-MODEL_PATH = r"C:\Users\Asus\notebooks\invoice_flagging\models\predict_flag_invoice.pkl"
-SCALER_PATH = r"C:\Users\Asus\notebooks\invoice_flagging\models\scaler.pkl"
+from pathlib import Path
+
+MODEL_DIR = Path(__file__).resolve().parent.parent / "invoice_flagging" / "models"
+MODEL_PATH = MODEL_DIR / "predict_flag_invoice.pkl"
+SCALER_PATH = MODEL_DIR / "scaler.pkl"
+
+
 
 FEATURES = [
     "invoice_quantity",

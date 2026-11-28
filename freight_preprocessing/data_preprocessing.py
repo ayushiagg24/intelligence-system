@@ -7,7 +7,7 @@ def load_vendor_invoice_data(db_path: str):
     """
     Load vendor invoice data from SQLite database.
     """
-    conn = sqlite3.connect(r"C:\Users\Asus\Downloads\inventory.db")
+    conn = sqlite3.connect("data/inventory.db")
     query = "SELECT * FROM vendor_invoice"
     df = pd.read_sql_query(query, conn)
     conn.close()

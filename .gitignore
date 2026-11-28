@@ -11,3 +11,5 @@ __pycache__/
 venv/
 *.db
 purchases.csv
+begin_inventory.csv
+end_inventory.csv
