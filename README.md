@@ -152,11 +152,8 @@ streamlit run app.py
 
 ## 👥 Authors
 
-**Ayushi Agrawal** & **Kanishka Dabas**  
+**Ayushi Agrawal** 
 B.Tech Information Technology, J.C. Bose University of Science and Technology, YMCA Faridabad
 
 ---
 
-## 📜 License
-
-Submitted as part of the B.Tech curriculum. For academic use only.
