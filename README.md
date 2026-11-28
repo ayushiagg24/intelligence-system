@@ -2,10 +2,6 @@
 
 > Freight cost prediction, suspicious invoice flagging and LLM-powered invoice analysis in a single Streamlit app.
 
-![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)
-![Groq](https://img.shields.io/badge/LLM-Groq-black)
 
 ---
 
