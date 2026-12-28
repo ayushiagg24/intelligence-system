@@ -6,7 +6,7 @@ import joblib
 
 
 def load_invoice_data():
-    conn = sqlite3.connect("C:\\Users\\Asus\\Downloads\\inventory.db")
+    conn = sqlite3.connect("data/inventory.db")
 
     query = """
     WITH purchase_agg AS (
